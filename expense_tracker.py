@@ -36,7 +36,8 @@ def show_total():
 
 def main():
   while True:
-   print("\n===== EXPENSE TRACKER =====")
+   print("\n===== PERSONAL BUDGET MANAGER =====")
+
    print("1. Add an expense")
    print("2. View expenses")
    print("3. Show total")
