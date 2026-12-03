@@ -29,6 +29,35 @@ def show_total():
 
     total = sum(expense["amount"] for expense in expenses)
     print(f"Total : {total:.2f}")
+def delete_expense():
+    if not expenses:
+        print("No expenses recorded.")
+        return
+
+    for number, expense in enumerate(expenses, start=1):
+        print(f"{number}. {expense['description']} - {expense['amount']:.2f}")
+
+    choice = input("Expense number to delete: ")
+
+    if not choice.isdigit():
+        print("Invalid expense number.")
+        return
+
+    index = int(choice) - 1
+
+    if 0 <= index < len(expenses):
+        removed = expenses.pop(index)
+        print(f"Deleted: {removed['description']}")
+
+        if expenses:
+            average = sum(expense["amount"] for expense in expenses) / len(expenses)
+            print(f"Average expense: {average:.2f}")
+        else:
+            print("No expenses recorded.")
+    else:
+        print("Invalid expense number.")
+
+
 
 
 
@@ -36,7 +65,7 @@ def show_total():
 
 def main():
   while True:
-   print("\n===== EXPENSE TRACKER =====")
+   print("\n===== SMART EXPENSE TRACKER =====")
    print("1. Add an expense")
    print("2. View expenses")
    print("3. Show total")
@@ -56,7 +85,7 @@ def main():
    elif choice == "5":
     delete_expense()
    elif choice == "6":
-    show_average()
+    show_expenses()
    else:
     print("Invalid option.")
 if __name__ == "__main__":
